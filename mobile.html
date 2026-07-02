@@ -1,0 +1,629 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>PetVantagensBR - O Clube de Benefícios do seu Pet</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#006565",
+                        "primary-container": "#008080",
+                        "on-primary": "#ffffff",
+                        "on-primary-container": "#e3fffe",
+                        "secondary": "#4f6169",
+                        "secondary-container": "#d2e6ef",
+                        "on-secondary-container": "#55676f",
+                        "tertiary": "#993d1f",
+                        "on-tertiary": "#ffffff",
+                        "surface": "#ffffff",
+                        "on-surface": "#1b1d0e",
+                        "surface-variant": "#f4f4f4",
+                        "on-surface-variant": "#3e4949",
+                        "outline": "#6e7979",
+                        "outline-variant": "#bdc9c8",
+                        "background": "#ffffff",
+                        "surface-container": "#f8f9f9",
+                        "surface-container-low": "#ffffff",
+                        "surface-container-high": "#f1f3f3",
+                        "surface-container-highest": "#e9ecec",
+                        "surface-container-lowest": "#ffffff",
+                        "accent-peach": "#FF8A65"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "unit": "8px",
+                        "margin-tablet": "32px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "headline-md": ["Montserrat"],
+                        "headline-sm": ["Montserrat"],
+                        "body-sm": ["Montserrat"],
+                        "body-lg": ["Montserrat"],
+                        "label-lg": ["Montserrat"],
+                        "body-md": ["Montserrat"],
+                        "headline-xl": ["Montserrat"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #ffffff;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9f9 100%);
+        }
+        .bento-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        @media (min-width: 768px) {
+            .bento-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 10px 25px -5px rgba(0, 101, 101, 0.1);
+            }
+        }
+        .custom-shadow {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+        .bg-surface { background-color: #ffffff !important; }
+        
+        #mobile-menu-overlay.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body class="text-on-surface bg-surface bg-white">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md shadow-sm h-16 md:h-20 flex justify-center items-center border-b border-outline-variant/10">
+<div class="w-full max-w-container-max flex justify-between items-center px-margin-mobile md:px-margin-desktop">
+<div class="flex items-center gap-2 md:gap-8">
+<div class="flex items-center gap-2">
+<img alt="Logo PetVantagensBR" class="size-8 md:size-10 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAf7W7RCIN78YevmoMgzssdKr4Un09XphGHrkqgZW9-433WOa4LJsXJFXvFzHwN3XKpSe2LWXQvPMRSUcmkFgybuGKUqGP6fQXtxSVOWMoG5rincmLAfoYKSaRq_p52lcyen2nryncexRk3ROtwnBYqoYJB17BnZmP-VwYk4MrhQyTYH5HOEVgneYlz_XK0omTCfoMXwaQPiqm2JhPWIMyiYxL0Kl2w7m6iG9QGPnO933ymyvb7hQ3nVMsG_dWueoCHF_Cx69_j0lk">
+<span class="font-bold text-primary text-[18px] md:text-headline-md">PetVantagensBR</span>
+</div>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-primary font-bold border-b-2 border-primary font-label-lg text-label-lg py-1" href="#beneficios">Benefícios</a>
+<a class="text-on-surface-variant font-medium font-label-lg text-label-lg hover:text-primary transition-colors" href="#rede">Rede</a>
+<a class="text-on-surface-variant font-medium font-label-lg text-label-lg hover:text-primary transition-colors" href="#como-funciona">Como Funciona</a>
+<a class="text-on-surface-variant font-medium font-label-lg text-label-lg hover:text-primary transition-colors" href="#pricing">Planos</a>
+<a class="text-on-surface-variant font-medium font-label-lg text-label-lg hover:text-primary transition-colors" href="#parcerias">Parcerias</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:block bg-primary text-on-primary px-6 py-2 rounded-lg font-label-lg text-label-lg hover:opacity-90 transition-all">Cadastrar</button>
+<button class="md:hidden text-primary p-2" id="mobile-menu-button">
+<span class="material-symbols-outlined text-[32px]">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Mobile Menu Overlay -->
+<div class="fixed inset-0 z-[60] bg-white hidden flex-col transition-all duration-300" id="mobile-menu-overlay">
+<div class="flex items-center justify-between px-margin-mobile h-16 border-b border-outline-variant/10">
+<div class="flex items-center gap-2">
+<img alt="Logo PetVantagensBR" class="size-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAf7W7RCIN78YevmoMgzssdKr4Un09XphGHrkqgZW9-433WOa4LJsXJFXvFzHwN3XKpSe2LWXQvPMRSUcmkFgybuGKUqGP6fQXtxSVOWMoG5rincmLAfoYKSaRq_p52lcyen2nryncexRk3ROtwnBYqoYJB17BnZmP-VwYk4MrhQyTYH5HOEVgneYlz_XK0omTCfoMXwaQPiqm2JhPWIMyiYxL0Kl2w7m6iG9QGPnO933ymyvb7hQ3nVMsG_dWueoCHF_Cx69_j0lk">
+<span class="font-bold text-primary text-[18px]">PetVantagensBR</span>
+</div>
+<button class="text-primary p-2" id="mobile-menu-close">
+<span class="material-symbols-outlined text-[32px]">close</span>
+</button>
+</div>
+<div class="flex flex-col p-margin-mobile gap-6 overflow-y-auto">
+<a class="text-on-surface text-headline-sm font-semibold py-2" href="#beneficios">Benefícios</a>
+<a class="text-on-surface text-headline-sm font-semibold py-2" href="#rede">Rede</a>
+<a class="text-on-surface text-headline-sm font-semibold py-2" href="#como-funciona">Como Funciona</a>
+<a class="text-on-surface text-headline-sm font-semibold py-2" href="#pricing">Planos</a>
+<a class="text-on-surface text-headline-sm font-semibold py-2" href="#parcerias">Parcerias</a>
+<div class="mt-4 flex flex-col gap-4">
+<button class="w-full bg-primary text-on-primary py-4 rounded-lg font-bold text-label-lg">Cadastrar</button>
+<button class="w-full border border-primary text-primary py-4 rounded-lg font-bold text-label-lg">Login</button>
+</div>
+</div>
+</div>
+<script>
+    const menuBtn = document.getElementById('mobile-menu-button');
+    const closeBtn = document.getElementById('mobile-menu-close');
+    const overlay = document.getElementById('mobile-menu-overlay');
+    const links = overlay.querySelectorAll('a');
+
+    menuBtn.addEventListener('click', () => overlay.classList.add('active'));
+    closeBtn.addEventListener('click', () => overlay.classList.remove('active'));
+    links.forEach(link => link.addEventListener('click', () => overlay.classList.remove('active')));
+</script>
+<!-- Hero Section -->
+<header class="pt-24 pb-12 md:pt-32 md:pb-20 hero-gradient overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-gutter items-center">
+<div class="flex flex-col gap-4 md:gap-6">
+<img alt="Logo PetVantagensBR" class="w-16 h-16 md:w-24 md:h-24 mb-2 md:mb-4 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAf7W7RCIN78YevmoMgzssdKr4Un09XphGHrkqgZW9-433WOa4LJsXJFXvFzHwN3XKpSe2LWXQvPMRSUcmkFgybuGKUqGP6fQXtxSVOWMoG5rincmLAfoYKSaRq_p52lcyen2nryncexRk3ROtwnBYqoYJB17BnZmP-VwYk4MrhQyTYH5HOEVgneYlz_XK0omTCfoMXwaQPiqm2JhPWIMyiYxL0Kl2w7m6iG9QGPnO933ymyvb7hQ3nVMsG_dWueoCHF_Cx69_j0lk">
+<h1 class="font-headline-lg md:font-headline-xl text-headline-lg md:text-headline-xl text-on-surface leading-tight">O maior clube de benefícios para quem ama pets.</h1>
+<p class="font-body-md md:font-body-lg text-body-md md:text-body-lg text-on-surface-variant max-w-lg">Economize em todas as necessidades do seu melhor amigo com descontos exclusivos em consultas, vacinas, exames e lazer.</p>
+<div class="flex flex-col sm:flex-row gap-4 mt-2">
+<button class="bg-accent-peach text-white px-8 py-4 rounded-lg font-label-lg text-label-lg hover:opacity-90 transition-all flex justify-center items-center gap-2 shadow-lg w-full sm:w-auto">
+                    Assinar Agora <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="border border-primary-container text-primary-container px-8 py-4 rounded-lg font-label-lg text-label-lg hover:bg-surface-container transition-all w-full sm:w-auto">
+                    Ver Planos
+                </button>
+</div>
+<div class="flex items-center gap-4 mt-6 md:mt-8">
+<div class="flex -space-x-3">
+<div class="w-8 h-8 md:w-10 md:h-10 rounded-full border-2 border-white bg-primary/10 overflow-hidden">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNVXZhbmoGRF92KNZyDQ0iqNsaotoVuIE_4LaGrT4mN0ot_mY46uD2gE4bD9NK0pYQ4lrcbrzNg67OwJpBfQd5IXu1tCEpcatXanbpfnUHAv8HkkHzlOYCKNDWfh5XhKKVIrgbsjuixN2E4cHvE8Ll_HTWe2VzAUs95NBiBbESYJSepmPgpZ9IM8R_MPqGujR7VbUyhg7-eGGtV5jQnXrQBt6sRARM-0ThNawDoJA2gFW97-jxwc5ixpjh8ldIempUAGDB30WDA2c">
+</div>
+<div class="w-8 h-8 md:w-10 md:h-10 rounded-full border-2 border-white bg-primary/10 overflow-hidden">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2aQSYgeFWwQX8Q1rtaNZVbQ6CLDdG_1BWjA9mMtDTqfs31Ep63tFme9spMbdXIBvWavihHoorhjholeHRrBIqlGNF9W7C4TC8kWZYJ83rK0UH2T0QZRhS3emxyfgEDjGKm8ve_maC0lVuM4ZZ97E4g-S3_MxgUUM36xMn23h6zffZ-YqsreA6uj5vMe1Pd7kJpuE2JZbtSZWN35Rb7uOp4Z47gHqAfDSIL0eeyo7RsSH50S9xchpyoKe8Wj6rD2PfO6F4egrfVg8">
+</div>
+<div class="w-8 h-8 md:w-10 md:h-10 rounded-full border-2 border-white bg-primary-container flex items-center justify-center">
+<span class="text-[9px] md:text-[10px] font-bold text-on-primary-container">+5k</span>
+</div>
+</div>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Mais de 5.000 pets protegidos em todo o Brasil.</p>
+</div>
+</div>
+<div class="relative mt-8 lg:mt-0">
+<div class="absolute -top-10 -right-10 w-48 h-48 md:w-96 md:h-96 bg-primary-container/5 rounded-full blur-3xl"></div>
+<div class="relative bg-white p-2 md:p-4 rounded-xl shadow-2xl rotate-2 md:rotate-3 max-w-sm mx-auto">
+<img class="rounded-lg w-full h-[300px] md:h-[500px] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCveax3Ci_caXTo9dkI0D-c5yqYhxI2VGFdXTYsuWQRzR6_z028giJADE3OgMQtOWBYHV6scqhCcaHBSKu2PCllWSclNlHNW32Zn3tGHIg6Hl45Ep-Q0W9o5yJ2PXxfoitNodjCH9y0S0PD-zaTvEMzOtySTnz7l1jewPMVIOocNsHS7PlFfz8cBQWzXkNKwcV3NMsw3cfKIk3KnN6v_AgIQ_y9Mz8iMUxVVyyOIZF7b1t-G_FEXMUPCRZQQ1H6ILEyEP9sbSM_1sw">
+<div class="absolute -bottom-4 -left-4 md:-bottom-6 md:-left-6 bg-white p-4 md:p-6 rounded-lg shadow-xl flex items-center gap-3 md:gap-4 border border-outline-variant/30">
+<div class="bg-primary-container w-10 h-10 md:w-12 md:h-12 rounded-full flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-xl md:text-2xl">savings</span>
+</div>
+<div>
+<p class="font-headline-sm text-headline-sm text-primary">R$ 1.200</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Economia média anual</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Benefits Bento Grid -->
+<section class="py-16 md:py-24 bg-white" id="beneficios">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-10 md:mb-16">
+<span class="font-label-lg text-label-sm md:text-label-lg text-primary uppercase tracking-widest">Vantagens Exclusivas</span>
+<h2 class="font-headline-lg text-headline-md md:text-headline-lg text-on-surface mt-2">Por que ser PetVantagensBR?</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-gutter">
+<!-- Health Card -->
+<div class="md:col-span-2 bg-white p-6 md:p-8 rounded-xl border border-outline-variant/30 flex flex-col justify-between bento-card">
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+<div class="flex-1">
+<div class="w-10 h-10 md:w-12 md:h-12 bg-primary-container/10 rounded-lg flex items-center justify-center text-primary mb-4 md:mb-6">
+<span class="material-symbols-outlined">health_and_safety</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3 md:mb-4">Saúde Integral sem Carência</h3>
+<p class="font-body-md text-body-sm md:text-body-md text-on-surface-variant">Acesse imediatamente nossa rede credenciada de clínicas e hospitais. Sem letras miúdas, sem espera. Seu pet merece o melhor, agora.</p>
+</div>
+<div class="flex-shrink-0">
+<img class="w-full md:w-64 h-40 md:h-48 object-cover rounded-xl shadow-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDatW3GdCcWQwq9GnMea_QtVZs2WWepO7FCv69PSLm0l3rnpUdj6OVyAfQaLpjrFYnl6eqaclrIibvJzc3mbfK_w1hBTEZqpUYtm4huA3D1Z6Pj8lVt2Lbt0B6r8UuJaodHiHbM9c8LkTlITbvQEynNVccT1UGr_7vrB4m9m5BP2-XWPABX87s0YtUhEdPF_sbLMBitHD2IJ7vuMGkWhqtSQCYgvFeaqOqb6TZJ8E5_q7srw5qytJSl0KqMMn11HvH2yTsi2ViNOms">
+</div>
+</div>
+</div>
+<!-- Desconto Real em Saúde Card -->
+<div class="bg-primary text-on-primary p-6 md:p-8 rounded-2xl flex flex-col justify-between shadow-lg h-full">
+<div>
+<div class="w-10 h-10 md:w-12 md:h-12 bg-white/10 rounded-lg flex items-center justify-center text-white mb-6 md:mb-8">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">health_and_safety</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-white mb-4 md:mb-6">Desconto Real em Saúde</h3>
+<p class="font-body-md text-body-sm md:text-body-md text-on-primary-container opacity-90 leading-relaxed">10% de desconto real em consultas, exames e vacinas em toda a nossa rede credenciada.</p>
+</div>
+<button class="mt-8 md:mt-0 text-white border border-white/30 px-4 py-3 rounded-xl font-label-lg text-label-sm md:text-label-lg flex items-center justify-center gap-2 hover:bg-white/10 transition-colors">
+                    Ver rede credenciada <span class="material-symbols-outlined text-sm">open_in_new</span>
+</button>
+</div>
+<!-- Carteirinha Digital Card -->
+<div class="bg-white p-6 md:p-8 rounded-xl border border-outline-variant/30 flex flex-col justify-between bento-card">
+<div>
+<div class="w-10 h-10 md:w-12 md:h-12 bg-primary-container/10 rounded-lg flex items-center justify-center text-primary mb-4 md:mb-6">
+<span class="material-symbols-outlined">badge</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3 md:mb-4">Carteirinha Digital</h3>
+<p class="font-body-md text-body-sm md:text-body-md text-on-surface-variant">Identificação rápida nas clínicas parceiras via QR Code.</p>
+</div>
+<div class="mt-6 rounded-lg overflow-hidden border border-outline-variant/20">
+<div class="bg-primary relative overflow-hidden rounded-xl p-4 shadow-inner flex flex-col items-center text-center scale-90 origin-top">
+<div class="mb-2 z-10">
+<p class="text-[8px] font-bold text-on-primary-container tracking-widest uppercase opacity-80">Pet Vantagens BR</p>
+</div>
+<div class="mb-2 z-10 inline-flex items-center gap-1 px-2 py-0.5 bg-surface-container-lowest/10 rounded-full border border-white/20 mt-2">
+<div class="w-1.5 h-1.5 rounded-full bg-emerald-400"></div>
+<span class="text-[8px] text-emerald-400 font-bold uppercase">Ativo</span>
+</div>
+<div class="relative z-10 bg-white p-2 rounded-lg mb-2">
+<img alt="QR Code" class="w-20 h-20 md:w-24 md:h-24 object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLumBtrDjpyrQM9RCOwTguL83ShY2H34Z_189GEgcp4EmK4X89Hg5Rss6rBUbyZWwHYG6McE-2Mmn7QpK2Ak4MVDD7cA6qwPWe1y6UI_KTRRg79jV0Fpu3h0bwG0SedOAPhQWchbpD-atdqnU0UUJBzuvMqft1Ap0Bx2j5IPUscYlOuRhcL1IEmLd4dzGMX4iFlOOWV-6cegkdO8MsQCcBAe0FNxV2nEH04gonG07syke8OsvVDJmBXLzg">
+</div>
+<div class="z-10 w-full">
+<p class="text-[8px] text-on-primary-container">ID: <span class="font-bold text-on-primary">PVB-1780495496039</span></p>
+</div>
+</div>
+</div>
+</div>
+<!-- Lazer & Hospedagem Card -->
+<div class="md:col-span-2 bg-secondary-container p-6 md:p-8 rounded-xl flex flex-col gap-6 md:gap-8 items-center bento-card border-none">
+<div class="w-full text-left">
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-3 md:mb-4">Lazer &amp; Hospedagem</h3>
+<p class="font-body-md text-body-sm md:text-body-md text-on-surface-variant">Hotéis pet-friendly e daycares com condições exclusivas para membros do clube.</p>
+</div>
+<div class="w-full h-40 bg-white/30 rounded-lg overflow-hidden border border-white/20">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP2mh9jdb8nq64-Iws84FxF_PpMJjjlnQgS2jTsKgSeGU5FJ4BA1v1C6MLWbAYQVTcK8PTVRZBHWcw04zG5czIjsBw6xvpuaa_Tncd3TTOip69Cb1hf8lshdGcugnw-tMmY03iySlyhimOTlxkph4juxE8Any_jYY5HWFhVFMHKoxvkm6uny1xzPFOw8vOGKgs2BOtZGtzk1BEEZxTc2pf_f-KQFhbDicAKKJAmS8okVFUvAbwZf5Dio7dVgPB4Fn5WzCJfPfofTY">
+</div>
+</div>
+<!-- Premium Network Card -->
+<div class="md:col-span-2 bg-white border border-outline-variant/30 p-6 md:p-8 rounded-xl flex flex-col md:flex-row items-center gap-6 md:gap-8 bento-card">
+<div class="bg-primary/5 p-4 md:p-6 rounded-full border border-primary/10">
+<span class="material-symbols-outlined text-3xl md:text-4xl text-primary">local_hospital</span>
+</div>
+<div class="text-center md:text-left">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Rede Credenciada Premium</h3>
+<p class="font-body-md text-body-sm md:text-body-md text-on-surface-variant mt-2">Acesso a especialistas que não atendem em planos convencionais.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Savings Calculator -->
+<section class="py-16 md:py-24 bg-primary-container text-on-primary-container" id="como-funciona">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+<div>
+<h2 class="font-headline-lg text-headline-md md:text-headline-lg text-white mb-4 md:mb-6">Simulador de Economia</h2>
+<p class="font-body-lg text-body-md md:text-body-lg mb-8 md:mb-8 opacity-80">Descubra quanto você pode economizar por ano ao centralizar os cuidados do seu pet com o nosso clube.</p>
+<div class="space-y-6 md:space-y-8">
+<div>
+<div class="flex justify-between mb-3 md:mb-4">
+<label class="font-label-lg text-label-sm md:text-label-lg text-white">Consultas &amp; Vacinas (Anual)</label>
+<span class="font-label-lg text-label-sm md:text-label-lg text-on-primary-container font-bold" id="val-health">R$ 800</span>
+</div>
+<input class="w-full h-3 md:h-2 bg-primary rounded-lg appearance-none cursor-pointer accent-accent-peach" id="range-health" max="5000" min="200" step="100" type="range" value="800">
+</div>
+<div>
+<div class="flex justify-between mb-3 md:mb-4">
+<label class="font-label-lg text-label-sm md:text-label-lg text-white">Ração &amp; Medicamentos (Mensal)</label>
+<span class="font-label-lg text-label-sm md:text-label-lg text-on-primary-container font-bold" id="val-shop">R$ 300</span>
+</div>
+<input class="w-full h-3 md:h-2 bg-primary rounded-lg appearance-none cursor-pointer accent-accent-peach" id="range-shop" max="2000" min="100" step="50" type="range" value="300">
+</div>
+</div>
+</div>
+<div class="bg-white/10 p-8 md:p-12 rounded-2xl border border-white/20 backdrop-blur-sm text-center">
+<p class="font-label-lg text-label-sm md:text-label-lg text-white/70 mb-2 uppercase tracking-widest">Sua Economia Estimada</p>
+<h3 class="font-headline-xl text-headline-lg md:text-headline-xl text-white mb-4" id="total-savings">R$ 860,00</h3>
+<p class="font-body-md text-body-sm md:text-body-md opacity-70 mb-6 md:mb-8">Por ano com o Plano Família Pet</p>
+<hr class="border-white/10 mb-6 md:mb-8">
+<ul class="text-left space-y-3 md:space-y-4 mb-8">
+<li class="flex items-center gap-3 font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-white text-[20px]">check_circle</span> 30% de desconto em consultas
+                </li>
+<li class="flex items-center gap-3 font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-white text-[20px]">check_circle</span> 15% de cashback em rações
+                </li>
+<li class="flex items-center gap-3 font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-white text-[20px]">check_circle</span> Exames laboratoriais com preço de custo
+                </li>
+</ul>
+<button class="w-full bg-accent-peach text-white py-4 rounded-lg font-bold text-label-lg hover:opacity-90 transition-all shadow-xl">Garantir esse desconto</button>
+</div>
+</div>
+</section>
+<!-- Services Grid -->
+<section class="py-16 md:py-24 bg-white">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-10 md:mb-16">
+<h2 class="font-headline-lg text-headline-md md:text-headline-lg text-on-surface">Tudo o que seu pet precisa</h2>
+<p class="font-body-lg text-body-md md:text-body-lg text-on-surface-variant mt-2 md:mt-4">Serviços com descontos de até 70% na rede credenciada</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
+<div class="flex flex-col items-center p-6 md:p-8 bg-white border border-outline-variant/30 rounded-xl hover:border-primary hover:shadow-lg transition-all group cursor-pointer text-center">
+<span class="material-symbols-outlined text-3xl md:text-4xl text-primary mb-3 md:mb-4">stethoscope</span>
+<span class="font-label-lg text-label-sm md:text-label-lg text-on-surface">Consultas</span>
+</div>
+<div class="flex flex-col items-center p-6 md:p-8 bg-white border border-outline-variant/30 rounded-xl hover:border-primary hover:shadow-lg transition-all group cursor-pointer text-center">
+<span class="material-symbols-outlined text-3xl md:text-4xl text-primary mb-3 md:mb-4">vaccines</span>
+<span class="font-label-lg text-label-sm md:text-label-lg text-on-surface">Vacinas</span>
+</div>
+<div class="flex flex-col items-center p-6 md:p-8 bg-white border border-outline-variant/30 rounded-xl hover:border-primary hover:shadow-lg transition-all group cursor-pointer text-center">
+<span class="material-symbols-outlined text-3xl md:text-4xl text-primary mb-3 md:mb-4">biotech</span>
+<span class="font-label-lg text-label-sm md:text-label-lg text-on-surface">Exames</span>
+</div>
+<div class="flex flex-col items-center p-6 md:p-8 bg-white border border-outline-variant/30 rounded-xl hover:border-primary hover:shadow-lg transition-all group cursor-pointer text-center">
+<span class="material-symbols-outlined text-3xl md:text-4xl text-primary mb-3 md:mb-4">emergency</span>
+<span class="font-label-lg text-label-sm md:text-label-lg text-on-surface">Urgências</span>
+</div>
+<div class="flex flex-col items-center p-6 md:p-8 bg-white border border-outline-variant/30 rounded-xl hover:border-primary hover:shadow-lg transition-all group cursor-pointer text-center">
+<span class="material-symbols-outlined text-3xl md:text-4xl text-primary mb-3 md:mb-4">content_cut</span>
+<span class="font-label-lg text-label-sm md:text-label-lg text-on-surface">Banho &amp; Tosa</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Network Search -->
+<section class="py-16 md:py-24 bg-white" id="rede">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+<div class="order-2 lg:order-1">
+<div class="aspect-video bg-surface-container rounded-2xl overflow-hidden relative shadow-inner border border-outline-variant/20 max-w-sm mx-auto w-full">
+<img class="w-full h-full object-cover opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfU4sN-_XWIchbOu-Of5E2xRZWottJNM75b25jGs5pRHQECh3eM3LFLhCs9RKVTcu14ApUz9DKoKOeXG9fzz2ydBhh3MXQqpPWcRXUZJoGpSZpINdRB6uHLg6PttnCWkRXDlGxTNedtlyoyQC6ux50JAldcxl3PGjeze9s0QYTGi9H0FBJHndA_riKuX8s29GGfL5lhlZnN9h49z7vjyp7EUetoz0OYwsXTxyNP3r9vRLdYThiunA0Pesp9SH3bZorG5oLJb5a7m4">
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="bg-white p-4 md:p-6 rounded-xl shadow-xl flex flex-col gap-2 max-w-[240px] md:max-w-xs border border-outline-variant/30">
+<div class="flex justify-between items-center">
+<span class="bg-primary-container text-on-primary-container text-[9px] md:text-[10px] px-2 py-0.5 rounded font-bold">VIP</span>
+<span class="text-accent-peach material-symbols-outlined text-sm md:text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<h4 class="font-headline-sm text-label-lg md:text-headline-sm text-on-surface">VetCare Premium</h4>
+<p class="font-body-sm text-label-sm md:text-body-sm text-on-surface-variant">Jardins, São Paulo</p>
+<div class="flex gap-2 mt-1 md:mt-2">
+<span class="text-[9px] md:text-[10px] bg-primary/5 px-2 py-1 rounded text-primary border border-primary/10">24 Horas</span>
+<span class="text-[9px] md:text-[10px] bg-primary/5 px-2 py-1 rounded text-primary border border-primary/10">Especialistas</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="order-1 lg:order-2">
+<h2 class="font-headline-lg text-headline-md md:text-headline-lg text-on-surface mb-4 md:mb-6">Encontre a melhor clínica perto de você</h2>
+<p class="font-body-lg text-body-md md:text-body-lg text-on-surface-variant mb-6 md:mb-8">Mais de 1.200 clínicas, laboratórios e hospitais credenciados em todo o território nacional.</p>
+<div class="flex flex-col gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant">location_on</span>
+<input class="w-full pl-12 pr-4 py-4 rounded-lg border border-outline-variant bg-white focus:ring-2 focus:ring-primary focus:border-transparent outline-none font-body-md" placeholder="Digite seu CEP ou Cidade" type="text">
+</div>
+<button class="bg-primary text-on-primary py-4 rounded-lg font-bold text-label-lg hover:opacity-90 transition-all">Buscar na Rede</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Section -->
+<section class="py-16 md:py-24 bg-white" id="pricing">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="text-center mb-10 md:mb-16">
+<h2 class="font-headline-lg text-headline-md md:text-headline-lg text-on-surface">O plano ideal para sua família</h2>
+<p class="font-body-lg text-body-md md:text-body-lg text-on-surface-variant mt-2 md:mt-4">Economia garantida desde o primeiro dia de uso.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-gutter items-end">
+<!-- Família Pet (Popular) -->
+<div class="bg-primary text-on-primary p-6 md:p-8 rounded-xl flex flex-col gap-6 shadow-2xl relative z-10 border-t-8 border-accent-peach order-1 md:order-2 md:scale-110">
+<div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-tertiary text-on-tertiary px-4 py-1 rounded-full font-label-sm text-[10px] md:text-label-sm font-bold uppercase tracking-wider whitespace-nowrap">Mais Popular</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-white">Família Pet</h3>
+<p class="font-body-sm text-body-sm text-on-primary-container opacity-80">Cobertura para 2 pets</p>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-label-lg text-label-sm md:text-label-lg">R$</span>
+<span class="font-headline-xl text-headline-md md:text-headline-xl text-white">24,90</span>
+<span class="font-label-sm text-label-sm opacity-80">/mês</span>
+</div>
+<ul class="space-y-3 my-2 md:my-4">
+<li class="flex items-center gap-3 font-body-sm text-body-sm"><span class="material-symbols-outlined text-white text-lg">check_circle</span> Tudo do Essencial</li>
+<li class="flex items-center gap-3 font-body-sm text-body-sm"><span class="material-symbols-outlined text-white text-lg">check_circle</span> Desconto em Hospedagem</li>
+<li class="flex items-center gap-3 font-body-sm text-body-sm"><span class="material-symbols-outlined text-white text-lg">check_circle</span> Carteirinha Individual</li>
+<li class="flex items-center gap-3 font-body-sm text-body-sm"><span class="material-symbols-outlined text-white text-lg">check_circle</span> Suporte Prioritário</li>
+</ul>
+<a href="https://mpago.la/2uX5Qnm" target="_blank" rel="noopener noreferrer" class="w-full bg-accent-peach text-white py-4 rounded-lg font-bold text-label-lg hover:opacity-90 transition-all shadow-lg flex items-center justify-center">Assinar Família</a>
+</div>
+<!-- Essencial -->
+<div class="bg-white border border-outline-variant p-6 md:p-8 rounded-xl flex flex-col gap-6 hover:shadow-lg transition-all order-2 md:order-1">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Essencial</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cobertura para 1 pet</p>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-label-lg text-label-sm md:text-label-lg">R$</span>
+<span class="font-headline-xl text-headline-md md:text-headline-xl text-primary">19,90</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">/mês</span>
+</div>
+<ul class="space-y-3 my-2 md:my-4">
+<li class="flex items-center gap-3 font-body-sm text-body-sm"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> Consultas Ilimitadas</li>
+<li class="flex items-center gap-3 font-body-sm text-body-sm"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> Vacinas e Imunização</li>
+<li class="flex items-center gap-3 font-body-sm text-body-sm"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> Carteirinha Individual</li>
+</ul>
+<a href="https://mpago.la/2MTGxvb" target="_blank" rel="noopener noreferrer" class="w-full border-2 border-primary text-primary py-3 rounded-lg font-bold text-label-lg hover:bg-primary/5 transition-all flex items-center justify-center">Assinar Essencial</a>
+</div>
+<!-- Premium -->
+<div class="bg-white border border-outline-variant p-6 md:p-8 rounded-xl flex flex-col gap-6 hover:shadow-lg transition-all order-3">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Premium</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cobertura para 3 pets</p>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="font-label-lg text-label-sm md:text-label-lg">R$</span>
+<span class="font-headline-xl text-headline-md md:text-headline-xl text-primary">39,90</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">/mês</span>
+</div>
+<ul class="space-y-3 my-2 md:my-4">
+<li class="flex items-center gap-3 font-body-sm text-body-sm"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> Tudo do Família</li>
+<li class="flex items-center gap-3 font-body-sm text-body-sm"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> Concierge Pet Exclusivo</li>
+<li class="flex items-center gap-3 font-body-sm text-body-sm"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> Carteirinha Digital Individual</li>
+<li class="flex items-center gap-3 font-body-sm text-body-sm"><span class="material-symbols-outlined text-primary text-lg">check_circle</span> Suporte 24h VIP</li>
+</ul>
+<a href="https://mpago.la/29L7m71" target="_blank" rel="noopener noreferrer" class="w-full border-2 border-primary text-primary py-3 rounded-lg font-bold text-label-lg hover:bg-primary/5 transition-all flex items-center justify-center">Assinar Premium</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-16 md:py-24 bg-white">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<h2 class="font-headline-lg text-headline-md md:text-headline-lg text-on-surface text-center mb-10 md:mb-16">Quem ama, confia.</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-gutter">
+<div class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-outline-variant/30">
+<div class="flex gap-1 text-tertiary mb-4">
+<span class="material-symbols-outlined text-sm md:text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm md:text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm md:text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm md:text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm md:text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-sm md:text-body-md text-on-surface-variant mb-6 italic">"O PetVantagens mudou a forma como cuido da Luna. Economizei mais de mil reais em vacinas e ração só no primeiro semestre. Indispensável!"</p>
+<div class="flex items-center gap-4">
+<img class="w-10 h-10 md:w-12 md:h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRwbAanJx3NfGgdAKNM_4jXeg3Z8Ew409haOSAx8dEEvWHLq5HPObUajI8QCny2o35CPKykKHs8BSfuwsC3yBRn68uw1JIWRRBtTlGkMQmbWgK4_Ux2NdHvkwUz0GzbuWrk3EuYfZrhgnam5wz51T3YSRPREPhwyM3Bu9Jc6B7gIl6CqqSZAXXFIbQpEk7VaiSk-6x9NK2dX77nYj3ERKt55B3Ctibr3oj-UuBUGfGNwGnk0JyS19AjUxV4wtnQK-cq6aLPL-oz8Q">
+<div class="text-left">
+<p class="font-label-lg text-label-sm md:text-label-lg text-on-surface">Ricardo Santos</p>
+<p class="font-label-sm text-[10px] md:text-label-sm text-on-surface-variant">Tutor da Luna</p>
+</div>
+</div>
+</div>
+<div class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-outline-variant/30">
+<div class="flex gap-1 text-tertiary mb-4">
+<span class="material-symbols-outlined text-sm md:text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm md:text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm md:text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm md:text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm md:text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-sm md:text-body-md text-on-surface-variant mb-6 italic">"A rede de clínicas é incrível. Encontrei um especialista em felinos perto de casa com 40% de desconto. O atendimento 24h pelo chat também ajuda muito nas dúvidas."</p>
+<div class="flex items-center gap-4">
+<img class="w-10 h-10 md:w-12 md:h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWfY7y2t11sEgVnsq0yd7WMDO9i-1WUechWNj81zU50eUgTR-L1gEtmEYMxkDWMqD5THE1BDl-fW9kODaSbo9yn_vDfJpqfU2TsVNjemadvkMTyhqVPUKhbRD5fm7us9w3onMTXk-LO7UO1cA-8vozMx0aKn4dWldNdhZuYoOlAnU3MhqbZTXHD1wwce3edtdVxNh3kg23ZVg0Gt5GNipbbuPRA8YAuEB5s-gWKhL7HB8FglDEJM081uOkFNHMG1NMbeozSu1jUvw">
+<div class="text-left">
+<p class="font-label-lg text-label-sm md:text-label-lg text-on-surface">Mariana Costa</p>
+<p class="font-label-sm text-[10px] md:text-label-sm text-on-surface-variant">Tutora do Oliver</p>
+</div>
+</div>
+</div>
+<div class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-outline-variant/30">
+<div class="flex gap-1 text-tertiary mb-4">
+<span class="material-symbols-outlined text-sm md:text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm md:text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm md:text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm md:text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm md:text-base" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="font-body-md text-body-sm md:text-body-md text-on-surface-variant mb-6 italic">"Assinei o Família Pet para meus dois cachorros e foi a melhor decisão. O clube de descontos em farmácia paga a mensalidade sozinho. Recomendo muito!"</p>
+<div class="flex items-center gap-4">
+<img class="w-10 h-10 md:w-12 md:h-12 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMCmyB_LSO4llqpGiN9eyyoqnd7l6uYJAIAyH91nZ3vcc-2jOZxZrlFkRINxoEmLk-T8YvIh3S0n-e6fww1L1kdnBWLgWX2ZOc9wTtPdLsMW0rkm-nU20_FXgykqH_t-Ac8e_TUM7PWMVdy5n-3tJxk5QFZ9mNEIv4uuohVthnqDOAwCa_upPiXkRKSWhAWySPzLDwaaLP9UT-Z5to6sLESC0Ob6YZx5X773UPtqJQgBTJyea-MgNR8VJqyTmA_5Nn7rOh4ZEjy9A">
+<div class="text-left">
+<p class="font-label-lg text-label-sm md:text-label-lg text-on-surface">Fabio Almeida</p>
+<p class="font-label-sm text-[10px] md:text-label-sm text-on-surface-variant">Tutor do Thor e Zeus</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="py-16 md:py-24 bg-white">
+<div class="max-w-3xl mx-auto px-margin-mobile">
+<h2 class="font-headline-lg text-headline-md md:text-headline-lg text-on-surface text-center mb-10 md:mb-12">Dúvidas Frequentes</h2>
+<div class="space-y-4">
+<details class="group bg-white rounded-xl border border-outline-variant/30 overflow-hidden shadow-sm" open="">
+<summary class="flex justify-between items-center p-5 md:p-6 cursor-pointer font-headline-sm text-label-lg md:text-headline-sm text-on-surface list-none">
+                    Preciso pagar coparticipação?
+                    <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-5 md:px-6 pb-5 md:pb-6 font-body-md text-body-sm md:text-body-md text-on-surface-variant">Não! O PetVantagensBR não é um plano de saúde com coparticipação. Você paga apenas a mensalidade do clube e acessa os descontos diretos na rede credenciada.</div>
+</details>
+<details class="group bg-white rounded-xl border border-outline-variant/30 overflow-hidden shadow-sm">
+<summary class="flex justify-between items-center p-5 md:p-6 cursor-pointer font-headline-sm text-label-lg md:text-headline-sm text-on-surface list-none">
+                    Posso cancelar quando quiser?
+                    <span class="material-symbols-outlined transition-transform group-open:rotate-180">expand_more</span>
+</summary>
+<div class="px-5 md:px-6 pb-5 md:pb-6 font-body-md text-body-sm md:text-body-md text-on-surface-variant">Sim, acreditamos na nossa entrega de valor. Você pode cancelar sua assinatura a qualquer momento.</div>
+</details>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-16 md:py-24 bg-primary text-white text-center relative overflow-hidden">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<div class="absolute top-0 left-0 w-48 h-48 md:w-64 md:h-64 bg-white/10 rounded-full blur-[80px] md:blur-[100px]"></div>
+<div class="absolute bottom-0 right-0 w-48 h-48 md:w-64 md:h-64 bg-white/10 rounded-full blur-[80px] md:blur-[100px]"></div>
+</div>
+<div class="max-w-2xl mx-auto px-margin-mobile relative z-10">
+<h2 class="font-headline-xl text-headline-md md:text-headline-xl text-white mb-4 md:mb-6">Pronto para dar o melhor para seu pet?</h2>
+<p class="font-body-lg text-body-sm md:text-body-lg text-white/80 mb-8 md:mb-10">Junte-se a milhares de tutores que economizam enquanto garantem saúde e bem-estar para seus melhores amigos.</p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-accent-peach text-white px-8 md:px-12 py-4 rounded-lg font-headline-sm text-label-lg md:text-headline-sm hover:opacity-90 transition-all shadow-xl">Começar Agora</button>
+<button class="bg-white/10 border border-white text-white px-8 md:px-12 py-4 rounded-lg font-headline-sm text-label-lg md:text-headline-sm hover:bg-white/20 transition-all">Falar com Consultor</button>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-white py-12 md:py-16 px-margin-mobile md:px-margin-desktop border-t border-outline-variant/10">
+<div class="max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-gutter">
+<div class="lg:col-span-2 flex flex-col gap-6">
+<div class="flex items-center gap-2">
+<img alt="Logo PetVantagensBR" class="size-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAf7W7RCIN78YevmoMgzssdKr4Un09XphGHrkqgZW9-433WOa4LJsXJFXvFzHwN3XKpSe2LWXQvPMRSUcmkFgybuGKUqGP6fQXtxSVOWMoG5rincmLAfoYKSaRq_p52lcyen2nryncexRk3ROtwnBYqoYJB17BnZmP-VwYk4MrhQyTYH5HOEVgneYlz_XK0omTCfoMXwaQPiqm2JhPWIMyiYxL0Kl2w7m6iG9QGPnO933ymyvb7hQ3nVMsG_dWueoCHF_Cx69_j0lk">
+<span class="font-bold text-primary text-[24px]">PetVantagensBR</span>
+</div>
+<p class="font-body-md text-on-surface-variant max-w-sm leading-relaxed">
+          O seu parceiro na jornada de cuidados com quem você mais ama. Economia, saúde e proteção em um só lugar.
+        </p>
+<div class="flex gap-4 mt-2">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary cursor-pointer hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">public</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary cursor-pointer hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">share</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary cursor-pointer hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">mail</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-bold text-on-surface text-label-lg uppercase tracking-wider">O Clube</h4>
+<ul class="flex flex-col gap-3">
+<li class=""><a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm" href="#beneficios">Benefícios</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm" href="#rede">Rede</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm" href="#como-funciona">Como Funciona</a></li>
+</ul>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-bold text-on-surface text-label-lg uppercase tracking-wider">Negócios</h4>
+<ul class="flex flex-col gap-3">
+<li class=""><a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm" href="#parcerias">Parcerias</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm" href="#">Seja um Parceiro</a></li>
+</ul>
+</div>
+<div class="flex flex-col gap-4">
+<h4 class="font-bold text-on-surface text-label-lg uppercase tracking-wider">Legal</h4>
+<ul class="flex flex-col gap-3">
+<li class=""><a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm" href="#">Termos de Uso</a></li>
+<li class=""><a class="text-on-surface-variant hover:text-primary transition-colors font-body-sm" href="#">Política de Privacidade</a></li>
+</ul>
+</div>
+</div>
+<div class="mt-12 pt-8 border-t border-outline-variant/10 text-center">
+<p class="text-on-surface-variant text-body-sm opacity-70">
+        © 2026 PetVantagensBR. Todos os direitos reservados.
+      </p>
+</div>
+</div>
+</footer>
+
+</body></html>
+
